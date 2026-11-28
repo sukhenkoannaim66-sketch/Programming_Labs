@@ -7,19 +7,9 @@ const removeElements = (array, ...items) => {
 
 const removeElement = (array, item) => removeElements(array, item);
 
-const unique = (array) => {
-  const seen = new Set();
-  return array.filter((x) => {
-    if (seen.has(x)) return false;
-    seen.add(x);
-    return true;
-  });
-};
+const unique = (array) => array.filter((x, i) => array.indexOf(x) === i);
 
-const difference = (array1, array2) => {
-  const exclude = new Set(array2);
-  return array1.filter((x) => !exclude.has(x));
-};
+const difference = (array1, array2) => array1.filter((x) => !array2.includes(x));
 
 const numbers = [1, 2, 3, 4, 5, 6, 7];
 console.log(removeElement(numbers, 5));
@@ -35,3 +25,4 @@ console.log(unique(['top', 'bottom', 'top', 'left']));
 
 console.log(difference([7, -2, 10, 5, 0], [0, 10]));
 console.log(difference(['Beijing', 'Kiev'], ['Kiev', 'London', 'Baghdad']));
+
